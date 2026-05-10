@@ -115,12 +115,20 @@
     </button>
 
     <script>
+        // Îndepărtăm bordura roșie atunci când utilizatorul începe să scrie
+        document.getElementById('studentName').addEventListener('input', function() {
+            this.classList.remove('border-red-500');
+        });
+        document.getElementById('reflectionText').addEventListener('input', function() {
+            this.classList.remove('border-red-500');
+        });
+
         function prepareScreenshot() {
             const name = document.getElementById('studentName').value.trim();
             const reflection = document.getElementById('reflectionText').value.trim();
             
             if(!name || !reflection) {
-                // În loc de alert() folosim o metodă mai prietenoasă în contextul acesta
+                // Afișăm vizual ce câmpuri trebuie completate
                 const studentInput = document.getElementById('studentName');
                 const reflectInput = document.getElementById('reflectionText');
                 
@@ -151,7 +159,8 @@
             checks.forEach(c => {
                 const element = document.getElementById(c.id);
                 if(element && element.checked) {
-                    checkHtml += <div>${c.text}</div>;
+                    // Corectat aici: s-au adăugat ghilimelele oblice pentru template literal
+                    checkHtml += `<div>${c.text}</div>`;
                     anyChecked = true;
                 }
             });
