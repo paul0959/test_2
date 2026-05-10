@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Assessment | Learning Lessons</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; padding: 20px; }
+        .report-mode .no-print { display: none !important; }
+        .checkbox-custom:checked + label { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .report-card { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="flex flex-col items-center">
+
+    <div id="main-container" class="max-w-3xl w-full bg-white rounded-[2rem] shadow-2xl overflow-hidden report-card">
+        
+        <!-- Header -->
+        <div class="bg-blue-900 p-8 text-white text-center">
+            <h1 class="text-3xl font-extrabold uppercase tracking-tight">Reflect & Improve</h1>
+            <p class="text-blue-200 mt-2 italic">Unit 8: Learning Lessons - Self-Assessment</p>
+        </div>
+
+        <div class="p-8 space-y-8">
+            
+            <!-- Student Name -->
+            <div class="no-print">
+                <label class="block text-sm font-bold text-slate-500 uppercase mb-2">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Type your name here..." class="w-full p-4 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-blue-500 outline-none transition text-lg font-semibold">
+            </div>
+
+            <div id="printName" class="hidden text-2xl font-black text-blue-900 border-b-4 border-blue-100 pb-2 mb-6"></div>
+
+            <!-- Section 1: Performance Checklist (5 items) -->
+            <section>
+                <h2 class="text-xl font-black text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-tasks text-blue-600"></i> Performance Checklist
+                </h2>
+                <div class="grid gap-3">
+                    <!-- Q1 -->
+                    <div class="no-print">
+                        <input type="checkbox" id="check1" class="hidden checkbox-custom">
+                        <label for="check1" class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <div class="w-6 h-6 border-2 border-slate-300 rounded flex items-center justify-center bg-white"><i class="fas fa-check text-xs text-green-600"></i></div>
+                            <span>Did I use at least 2 words from our vocabulary?</span>
+                        </label>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="no-print">
+                        <input type="checkbox" id="check2" class="hidden checkbox-custom">
+                        <label for="check2" class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <div class="w-6 h-6 border-2 border-slate-300 rounded flex items-center justify-center bg-white"><i class="fas fa-check text-xs text-green-600"></i></div>
+                            <span>Did I ask my partner "What's your take on this?"</span>
+                        </label>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="no-print">
+                        <input type="checkbox" id="check3" class="hidden checkbox-custom">
+                        <label for="check3" class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <div class="w-6 h-6 border-2 border-slate-300 rounded flex items-center justify-center bg-white"><i class="fas fa-check text-xs text-green-600"></i></div>
+                            <span>Did I provide reasons for my rankings?</span>
+                        </label>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="no-print">
+                        <input type="checkbox" id="check4" class="hidden checkbox-custom">
+                        <label for="check4" class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <div class="w-6 h-6 border-2 border-slate-300 rounded flex items-center justify-center bg-white"><i class="fas fa-check text-xs text-green-600"></i></div>
+                            <span>Did I disagree politely using "I see your point, but..."?</span>
+                        </label>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="no-print">
+                        <input type="checkbox" id="check5" class="hidden checkbox-custom">
+                        <label for="check5" class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                            <div class="w-6 h-6 border-2 border-slate-300 rounded flex items-center justify-center bg-white"><i class="fas fa-check text-xs text-green-600"></i></div>
+                            <span>Did I manage to keep the conversation going smoothly?</span>
+                        </label>
+                    </div>
+
+                    <div id="summaryChecks" class="hidden space-y-2 text-green-700 italic font-medium p-4 bg-green-50 rounded-xl border border-green-100"></div>
+                </div>
+            </section>
+
+            <!-- Section 2: Reflection -->
+            <section>
+                <h2 class="text-xl font-black text-slate-800 mb-4 flex items-center gap-2">
+                    <i class="fas fa-pen-fancy text-blue-600"></i> Final Reflection
+                </h2>
+                <p class="text-slate-500 mb-4">Which of the 5 elements did you and your partner agree was the absolute most important?</p>
+                <textarea id="reflectionText" rows="4" placeholder="Write your answer here..." class="w-full p-6 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-blue-500 outline-none transition text-slate-700 no-print"></textarea>
+                <div id="summaryReflection" class="hidden p-6 bg-blue-50 border-l-8 border-blue-500 rounded-r-2xl text-slate-800 italic text-lg leading-relaxed"></div>
+            </section>
+
+        </div>
+
+        <!-- Footer / Action -->
+        <div class="p-8 bg-slate-50 border-t border-slate-100 text-center no-print">
+            <button onclick="prepareScreenshot()" class="bg-blue-600 hover:bg-blue-700 text-white font-black py-4 px-10 rounded-2xl shadow-xl shadow-blue-200 transition transform active:scale-95 flex items-center gap-3 mx-auto">
+                <i class="fas fa-file-alt"></i> GENERATE REPORT
+            </button>
+            <p class="text-xs text-slate-400 mt-4">Fill in your name and reflection before clicking.</p>
+        </div>
+
+        <div id="reportFooter" class="hidden p-6 text-center text-xs text-slate-400 font-bold uppercase tracking-widest bg-white">
+            Grade 10 | Philology Profile | Generated on: <span id="currentDate"></span>
+        </div>
+    </div>
+
+    <button id="editBtn" onclick="backToEdit()" class="hidden mt-6 bg-slate-800 text-white px-6 py-2 rounded-full font-bold no-print mb-10">
+        <i class="fas fa-undo mr-2"></i> BACK TO EDITING
+    </button>
+
+    <script>
+        function prepareScreenshot() {
+            const name = document.getElementById('studentName').value.trim();
+            const reflection = document.getElementById('reflectionText').value.trim();
+            
+            if(!name || !reflection) {
+                // În loc de alert() folosim o metodă mai prietenoasă în contextul acesta
+                const studentInput = document.getElementById('studentName');
+                const reflectInput = document.getElementById('reflectionText');
+                
+                if(!name) studentInput.classList.add('border-red-500');
+                if(!reflection) reflectInput.classList.add('border-red-500');
+                
+                return;
+            }
+
+            // Umplem câmpurile pentru raport
+            document.getElementById('printName').innerText = name;
+            document.getElementById('printName').classList.remove('hidden');
+            
+            document.getElementById('summaryReflection').innerText = reflection;
+            document.getElementById('summaryReflection').classList.remove('hidden');
+
+            // Generăm lista de bife bifate
+            const checks = [
+                {id: 'check1', text: "✓ Used vocabulary words"},
+                {id: 'check2', text: "✓ Asked for partner's opinion"},
+                {id: 'check3', text: "✓ Provided reasons for rankings"},
+                {id: 'check4', text: "✓ Disagreed politely"},
+                {id: 'check5', text: "✓ Maintained conversation flow"}
+            ];
+            
+            let checkHtml = "";
+            let anyChecked = false;
+            checks.forEach(c => {
+                const element = document.getElementById(c.id);
+                if(element && element.checked) {
+                    checkHtml += <div>${c.text}</div>;
+                    anyChecked = true;
+                }
+            });
+            
+            const summaryDiv = document.getElementById('summaryChecks');
+            summaryDiv.innerHTML = anyChecked ? checkHtml : "<div class='text-slate-400'>No checklist items were marked.</div>";
+            summaryDiv.classList.remove('hidden');
+
+            // Data curentă
+            document.getElementById('currentDate').innerText = new Date().toLocaleDateString();
+            document.getElementById('reportFooter').classList.remove('hidden');
+
+            // Activăm modul raport
+            document.body.classList.add('report-mode');
+            document.getElementById('editBtn').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function backToEdit() {
+            document.body.classList.remove('report-mode');
+            document.getElementById('editBtn').classList.add('hidden');
+            document.getElementById('printName').classList.add('hidden');
+            document.getElementById('summaryReflection').classList.add('hidden');
+            document.getElementById('summaryChecks').classList.add('hidden');
+            document.getElementById('reportFooter').classList.add('hidden');
+            
+            // Resetăm culorile de eroare dacă existau
+            document.getElementById('studentName').classList.remove('border-red-500');
+            document.getElementById('reflectionText').classList.remove('border-red-500');
+        }
+    </script>
+</body>
+</html>
